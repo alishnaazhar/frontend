@@ -186,7 +186,8 @@ const Login = ({ onLoginSuccess = null }) => {
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const API_BASE = "http://localhost:4000";
+  // const API_BASE = "http://localhost:4000";
+  const API_BASE = import.meta.env.VITE_BASE_URL;
 
   const handleSubmit = async (ev) => {
     ev.preventDefault();
@@ -297,11 +298,10 @@ const Login = ({ onLoginSuccess = null }) => {
                             password: undefined,
                           }));
                       }}
-                      className={`${loginStyles.input} ${
-                        errors.email
+                      className={`${loginStyles.input} ${errors.email
                           ? loginStyles.inputError
                           : loginStyles.inputNormal
-                      }`}
+                        }`}
                       placeholder="your@example.com"
                       required
                     />
@@ -330,11 +330,10 @@ const Login = ({ onLoginSuccess = null }) => {
                             password: undefined,
                           }));
                       }}
-                      className={`${loginStyles.input} ${loginStyles.password} ${
-                        errors.password
+                      className={`${loginStyles.input} ${loginStyles.password} ${errors.password
                           ? loginStyles.inputError
                           : loginStyles.inputNormal
-                      }`}
+                        }`}
                       placeholder="Enter your password here"
                       required
                     />
